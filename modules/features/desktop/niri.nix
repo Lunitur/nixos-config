@@ -136,7 +136,7 @@
             };
 
             border = {
-              width = 4;
+              width = 1;
               active-color = "#${theme.primary}";
               inactive-color = "#${theme."grey-dark"}";
             };
@@ -390,21 +390,23 @@
   perSystem =
     { pkgs, ... }:
     let
-      mkNiri = extraModules: pkgs.symlinkJoin {
-        name = "niri-wrapped";
-        paths = [
-          (inputs.wrapper-modules.wrappers.niri.wrap {
-            inherit pkgs;
-            imports = [ self.wrapperModules.niri ] ++ extraModules;
-          })
-        ];
-        passthru = {
-          cargoBuildNoDefaultFeatures = pkgs.niri.cargoBuildNoDefaultFeatures or false;
-          cargoBuildFeatures = pkgs.niri.cargoBuildFeatures or [ ];
-          providedSessions = pkgs.niri.providedSessions or [ "niri" ];
+      mkNiri =
+        extraModules:
+        pkgs.symlinkJoin {
+          name = "niri-wrapped";
+          paths = [
+            (inputs.wrapper-modules.wrappers.niri.wrap {
+              inherit pkgs;
+              imports = [ self.wrapperModules.niri ] ++ extraModules;
+            })
+          ];
+          passthru = {
+            cargoBuildNoDefaultFeatures = pkgs.niri.cargoBuildNoDefaultFeatures or false;
+            cargoBuildFeatures = pkgs.niri.cargoBuildFeatures or [ ];
+            providedSessions = pkgs.niri.providedSessions or [ "niri" ];
+          };
+          meta.mainProgram = "niri";
         };
-        meta.mainProgram = "niri";
-      };
     in
     {
       packages.niri = mkNiri [ ];

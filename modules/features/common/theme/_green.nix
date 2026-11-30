@@ -2,9 +2,9 @@ rec {
   scheme = "Night Green";
   author = "Karlo Pušelj";
 
-  background = "16161E";
-  mantle = "1A1B26";
-  grey-dark = "2F3549";
+  background = "000000";
+  mantle = "101010";
+  grey-dark = "262626";
   grey = "444B6A";
   grey-light = "787C99";
   text = "6ccf9a";

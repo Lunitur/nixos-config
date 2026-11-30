@@ -51,6 +51,7 @@ settings_show_advanced = true
 
 [theme]
 source = "community"
+pure_black_dark = true
 
 [widget.taskbar]
 group_by_workspace = true

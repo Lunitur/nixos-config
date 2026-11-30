@@ -17,6 +17,8 @@
         };
         options = {
           font = "Iosevka Bold 13";
+          recolor-lightcolor = lib.mkForce "#000000";
+          recolor-darkcolor = lib.mkForce "#83B88C";
           # copy selection to system clipboard
           selection-clipboard = "clipboard";
           incremental-search = true;
