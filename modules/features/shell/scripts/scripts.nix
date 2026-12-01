@@ -23,6 +23,20 @@
         ];
       } (builtins.readFile ./screenshot.nu);
 
+      display-mirror = pkgs.writers.writeNuBin "display-mirror" {
+        makeWrapperArgs = with pkgs; [
+          "--prefix PATH : ${
+            lib.makeBinPath [
+              fuzzel
+              libnotify
+              niri
+              procps
+              wl-mirror
+            ]
+          }"
+        ];
+      } (builtins.readFile ./display-mirror.nu);
+
       lorem = pkgs.writers.writeNuBin "lorem" { } (builtins.readFile ./lorem.nu);
 
       blocks = pkgs.writers.writeNuBin "blocks" { } (builtins.readFile ./blocks.nu);
@@ -30,6 +44,7 @@
     {
       home.packages = [
         # screenshot
+        display-mirror
         lorem
         # blocks
       ];

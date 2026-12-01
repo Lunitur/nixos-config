@@ -150,6 +150,12 @@
               clip-to-geometry = true;
             }
             {
+              # Fullscreen wl-mirror window used by `display-mirror` must stay square.
+              matches = [ { app-id = "at.yrlf.wl_mirror"; } ];
+              geometry-corner-radius = 0.0;
+              clip-to-geometry = false;
+            }
+            {
               matches = [ { app-id = "gemini-chat"; } ];
               open-floating = true;
               default-column-width = {
@@ -305,6 +311,7 @@
             ];
             "Mod+Shift+V".spawn = [ "blueman-manager" ];
             "Mod+V".spawn = [ "pavucontrol" ];
+            "Mod+Shift+M".spawn = [ "display-mirror" ];
             "Mod+H".focus-column-left = _: { };
             "Mod+L".focus-column-right = _: { };
 
