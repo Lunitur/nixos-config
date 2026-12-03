@@ -6,6 +6,7 @@
     imports = [
       inputs.self.nixosModules.all
       inputs.self.nixosModules.desktop
+      inputs.self.nixosModules.waydroid
       inputs.nixos-hardware.nixosModules.common-cpu-amd
       inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
       inputs.nixos-hardware.nixosModules.common-gpu-amd

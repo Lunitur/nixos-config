@@ -84,6 +84,23 @@
 
       programs.niri.enable = true;
 
+      # The current kernel lacks legacy iptables support.
+      virtualisation.waydroid.package = pkgs.waydroid-nftables;
+
+      systemd.services.waydroid-container = {
+        path = [
+          (pkgs.callPackage ../../_packages/waydroid-sensors { })
+          pkgs.procps
+        ];
+        environment = {
+          WAYDROID_IIO_ACCEL_NAME = "accel_3d";
+          # The PX13's AMD SFH reports raw values in m/s² despite its HID scale.
+          WAYDROID_IIO_ACCEL_SCALE = "1";
+          # Rotate the sensor's screen-plane axes by 180 degrees for Android.
+          WAYDROID_IIO_ACCEL_INVERT_XY = "1";
+        };
+      };
+
       nixpkgs.overlays = [
         (final: prev: {
           niri = inputs.self.packages.${prev.stdenv.hostPlatform.system}.niri-cerberus;

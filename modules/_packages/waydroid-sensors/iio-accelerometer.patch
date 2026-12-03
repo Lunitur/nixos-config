@@ -1,0 +1,191 @@
+diff --git a/SensorFW.cpp b/SensorFW.cpp
+index d8c5871..3a059c8 100644
+--- a/SensorFW.cpp
++++ b/SensorFW.cpp
+@@ -20,3 +20,7 @@
+ #include <gio/gio.h>
+-#include <iostream>
++#include <algorithm>
++#include <cmath>
++#include <filesystem>
++#include <fstream>
++#include <time.h>
+
+@@ -33,9 +37,67 @@ std::string the_dbus_bus_address()
+
++void SensorFW::startIioAccelerometer() {
++    if (iioTimer)
++        g_source_remove(iioTimer);
++
++    iioTimer = g_timeout_add(iioIntervalMs, [](gpointer userData) -> gboolean {
++        auto &sensor = *static_cast<SensorFW *>(userData);
++        double x, y, z;
++        if ((std::ifstream(sensor.iioDevice + "/in_accel_x_raw") >> x) &&
++            (std::ifstream(sensor.iioDevice + "/in_accel_y_raw") >> y) &&
++            (std::ifstream(sensor.iioDevice + "/in_accel_z_raw") >> z)) {
++            timespec now{};
++            clock_gettime(CLOCK_BOOTTIME, &now);
++            const auto timeUs = uint64_t(now.tv_sec) * 1000000 + now.tv_nsec / 1000;
++            const auto milliG = [&sensor](double raw) {
++                return (raw + sensor.iioOffset) * sensor.iioScale * 1000 / 9.80665;
++            };
++            sensor.data->accelerometer_event =
++                AccelerationData(timeUs, sensor.iioXySign * milliG(x),
++                                 sensor.iioXySign * milliG(y), milliG(z));
++            sensor.iioCallback(sensor.iioUserdata, ID_ACCELEROMETER);
++        }
++        return G_SOURCE_CONTINUE;
++    }, this);
++}
++
+ SensorFW::SensorFW()
+-    : data(nullptr) {
++    : data(new SensorData{}) {
+     std::string dbus_address = the_dbus_bus_address();
+-    data = g_new0(SensorData, 1);
++
++    if (const char *name = g_getenv("WAYDROID_IIO_ACCEL_NAME")) {
++        std::error_code error;
++        for (const auto &device : std::filesystem::directory_iterator("/sys/bus/iio/devices", error)) {
++            std::string deviceName;
++            std::ifstream nameFile(device.path() / "name");
++            if (!std::getline(nameFile, deviceName) || deviceName != name)
++                continue;
++
++            double scale = 0;
++            std::ifstream(device.path() / "in_accel_scale") >> scale;
++            if (const char *overrideScale = g_getenv("WAYDROID_IIO_ACCEL_SCALE"))
++                scale = g_ascii_strtod(overrideScale, nullptr);
++            if (!std::isfinite(scale) || scale <= 0 ||
++                !std::ifstream(device.path() / "in_accel_x_raw") ||
++                !std::ifstream(device.path() / "in_accel_y_raw") ||
++                !std::ifstream(device.path() / "in_accel_z_raw"))
++                continue;
++
++            iioDevice = device.path();
++            iioScale = scale;
++            iioXySign = g_strcmp0(g_getenv("WAYDROID_IIO_ACCEL_INVERT_XY"), "1") == 0 ? -1 : 1;
++            std::ifstream(device.path() / "in_accel_offset") >> iioOffset;
++            double frequency = 0;
++            if ((std::ifstream(device.path() / "in_accel_sampling_frequency") >> frequency) &&
++                std::isfinite(frequency) && frequency > 0) {
++                iioMinIntervalMs = std::clamp(std::ceil(1000 / frequency), 1.0, 500.0);
++            }
++            iioIntervalMs = std::max(iioMinIntervalMs, 100u);
++            GINFO("Using IIO accelerometer %s", iioDevice.c_str());
++            break;
++        }
++    }
+
+     try {
+-        data->accelerometer_sensor = std::make_shared<waydroid::core::SensorfwAccelerometerSensor>(dbus_address);
++        if (iioDevice.empty())
++            data->accelerometer_sensor = std::make_shared<waydroid::core::SensorfwAccelerometerSensor>(dbus_address);
+         data->sensorAvailable[ID_ACCELEROMETER] = TRUE;
+@@ -113,3 +175,6 @@ SensorFW::SensorFW()
+ void SensorFW::RegisterSensors(sensor_event_cb_t cb, void *userdata) {
+-    if (data->sensorAvailable[ID_ACCELEROMETER]) {
++    if (!iioDevice.empty()) {
++        iioCallback = cb;
++        iioUserdata = userdata;
++    } else if (data->sensorAvailable[ID_ACCELEROMETER]) {
+         mRegistrations.push_back(
+@@ -215,3 +280,6 @@ int SensorFW::EnableSensorEvents(int id) {
+     case ID_ACCELEROMETER:
+-        data->accelerometer_sensor->enable_accelerometer_events();
++        if (iioDevice.empty())
++            data->accelerometer_sensor->enable_accelerometer_events();
++        else
++            startIioAccelerometer();
+         break;
+@@ -262,3 +330,6 @@ int SensorFW::DisableSensorEvents(int id) {
+     case ID_ACCELEROMETER:
+-        data->accelerometer_sensor->disable_accelerometer_events();
++        if (iioDevice.empty())
++            data->accelerometer_sensor->disable_accelerometer_events();
++        else
++            g_clear_handle_id(&iioTimer, g_source_remove);
+         break;
+@@ -322,2 +393,11 @@ int SensorFW::SetSamplingPeriod(int id, int64_t period_ns) {
+         return -ENODEV;
++    if (id == ID_ACCELEROMETER && !iioDevice.empty()) {
++        const auto periodMs = std::clamp(period_ns / 1000000, int64_t(iioMinIntervalMs), int64_t(500));
++        if (iioIntervalMs != periodMs) {
++            iioIntervalMs = periodMs;
++            if (iioTimer)
++                startIioAccelerometer();
++        }
++        return 0;
++    }
+     auto sensor = rate_sensor(data, id);
+@@ -341,2 +421,4 @@ int SensorFW::GetMinDelay(int id) {
+         return 0;
++    if (id == ID_ACCELEROMETER && !iioDevice.empty())
++        return iioMinIntervalMs * 1000;
+     auto sensor = rate_sensor(data, id);
+diff --git a/SensorFW.h b/SensorFW.h
+index 0bad2bc..2162931 100644
+--- a/SensorFW.h
++++ b/SensorFW.h
+@@ -139,2 +139,3 @@ struct SensorFW {
+     int GetMinDelay(int id);
++    double GetIioAccelerometerScale() const { return iioScale; }
+
+@@ -153,2 +154,13 @@ struct SensorFW {
+ private:
++    void startIioAccelerometer();
++
++    std::string iioDevice;
++    double iioScale = 0;
++    double iioOffset = 0;
++    int iioXySign = 1;
++    guint iioMinIntervalMs = 100;
++    guint iioIntervalMs = 100;
++    guint iioTimer = 0;
++    sensor_event_cb_t iioCallback = nullptr;
++    void *iioUserdata = nullptr;
+     SensorData *data;
+diff --git a/Sensors.cpp b/Sensors.cpp
+index 35655dc..ba8d1bd 100644
+--- a/Sensors.cpp
++++ b/Sensors.cpp
+@@ -255,4 +255,6 @@ std::vector<sensor_t> Sensors::getSensorsList() {
+         {
+-        case ID_ACCELEROMETER:
+-            sensor_info.name.data.str = "SensorFW 3-axis Accelerometer";
++        case ID_ACCELEROMETER: {
++            const double iioScale = mSensorDevice->mSensorFWDevice->GetIioAccelerometerScale();
++            sensor_info.name.data.str = iioScale > 0 ? "IIO 3-axis Accelerometer"
++                                                   : "SensorFW 3-axis Accelerometer";
+             sensor_info.vendor.data.str = kWaydroidVendor;
+@@ -262,3 +264,3 @@ std::vector<sensor_t> Sensors::getSensorsList() {
+             sensor_info.maxRange = 39.3;
+-            sensor_info.resolution = 1.0 / 4032.0;
++            sensor_info.resolution = iioScale > 0 ? iioScale : 1.0 / 4032.0;
+             sensor_info.power = 3.0;
+@@ -281,2 +283,3 @@ std::vector<sensor_t> Sensors::getSensorsList() {
+             break;
++        }
+         case ID_GYROSCOPE:
+diff --git a/sensorfw-core/plugins/sensorfw_common.cpp b/sensorfw-core/plugins/sensorfw_common.cpp
+index 44d1828..461229f 100644
+--- a/sensorfw-core/plugins/sensorfw_common.cpp
++++ b/sensorfw-core/plugins/sensorfw_common.cpp
+@@ -146,3 +146,2 @@ bool waydroid::core::Sensorfw::load_plugin()
+         GINFO("failed to call load_plugin: %s", err->message);
+-        g_variant_unref(result);
+         return false;
+diff --git a/service.cpp b/service.cpp
+index 0ca659f..52b85be 100644
+--- a/service.cpp
++++ b/service.cpp
+@@ -111,3 +111,3 @@ app_async_resp(
+     std::vector<sensors_event_t> event_vec = resp->service->poll(resp->maxCount, &err);
+-    sensors_event_t *event = &event_vec[0];
++    sensors_event_t *event = event_vec.data();
+     int event_len = event_vec.size();
+@@ -119,3 +119,3 @@ app_async_resp(
+     std::vector<sensor_t> sensors_vec;
+-    sensor_t *sensors = &sensors_vec[0];
++    sensor_t *sensors = sensors_vec.data();
+     int sensors_len = sensors_vec.size();

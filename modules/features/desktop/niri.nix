@@ -421,6 +421,10 @@
         (
           { lib, ... }:
           {
+            settings.binds."Mod+A".spawn = [
+              "waydroid"
+              "show-full-ui"
+            ];
             settings.outputs."eDP-1" = {
               scale = lib.mkForce 1.5;
               mode = lib.mkForce "2880x1800@60.001";

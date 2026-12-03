@@ -3,10 +3,7 @@
   flake.nixosModules.waydroid =
     { pkgs, ... }:
     {
-      virtualisation.waydroid = {
-        enable = true;
-        package = pkgs.waydroid;
-      };
+      virtualisation.waydroid.enable = true;
 
       networking.firewall.trustedInterfaces = [ "waydroid0" ];
 
