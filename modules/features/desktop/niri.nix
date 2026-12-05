@@ -184,9 +184,9 @@
           binds = {
             # "Mod+W".spawn = [ "pkill" "-SIGUSR1" "waybar" ];
             "Mod+Ctrl+W".spawn = [
-              "pkill"
-              "-SIGUSR1"
-              "wlsunset"
+              "noctalia"
+              "msg"
+              "nightlight-toggle"
             ];
             "Mod+G".spawn = [
               "footclient"
@@ -274,7 +274,12 @@
               "-c"
               "cliphist list | fuzzel -d | cliphist decode | wl-copy"
             ];
-            "Mod+F1".spawn = [ "swaylock" ];
+            "Mod+F1".spawn = [
+              "noctalia"
+              "msg"
+              "session"
+              "lock"
+            ];
             "Mod+Shift+N".spawn = [
               "swaync-client"
               "-t"
@@ -435,84 +440,11 @@
     };
 
   flake.homeModules.desktop-niri =
+    { pkgs, ... }:
     {
-      pkgs,
-      osConfig,
-      lib,
-      inputs,
-      ...
-    }:
-    {
-      services.swayidle = {
-        enable = true;
-        events = {
-          before-sleep = "${pkgs.swaylock-effects}/bin/swaylock -f";
-          lock = "${pkgs.swaylock-effects}/bin/swaylock -f";
-        };
-        timeouts = [
-          {
-            timeout = 600;
-            command = "${pkgs.brightnessctl}/bin/brightnessctl -s set 10";
-            resumeCommand = "${pkgs.brightnessctl}/bin/brightnessctl -r";
-          }
-          {
-            timeout = 150;
-            command = "${pkgs.brightnessctl}/bin/brightnessctl -sd rgb:kbd_backlight set 0";
-            resumeCommand = "${pkgs.brightnessctl}/bin/brightnessctl -rd rgb:kbd_backlight";
-          }
-          {
-            timeout = 900;
-            command = "${pkgs.systemd}/bin/loginctl lock-session";
-          }
-          {
-            timeout = 630;
-            command = "${lib.getExe pkgs.niri} msg action power-off-monitors";
-          }
-        ];
-      };
-
-      programs.swaylock = {
-        enable = true;
-        package = pkgs.swaylock-effects;
-        settings = {
-          screenshots = true;
-          clock = true;
-          indicator = true;
-          indicator-radius = 400;
-          indicator-thickness = 20;
-          effect-blur = "8x3";
-          fade-in = 0.5;
-          datestr = "%B %d, %Y";
-          timestr = "%I:%M %p";
-          font-size = 100;
-        };
-      };
-
-      services.wlsunset = {
-        enable = false;
-        sunrise = "06:00";
-        sunset = "19:00";
-        temperature = {
-          day = 6500;
-          night = 3500;
-        };
-      };
-
       home.packages = with pkgs; [
         niri
-        loupe
-        wlr-randr
-        pavucontrol
-        brightnessctl
-        cliphist
-        wl-clipboard
-        playerctl
         xwayland-satellite
-        nautilus # required for file picker to work
-        mission-center
-        imv
-        sunsetr
-        runapp
       ];
     };
 }

@@ -15,8 +15,6 @@
         inputs.self.nixosModules.user-carjin
       ];
 
-      programs.niri.enable = true;
-
       programs.nix-index-database.comma.enable = true;
 
       services.upower.enable = true;
@@ -28,7 +26,7 @@
         wayland.enable = true;
         settings = {
           Autologin = {
-            Session = "niri.desktop";
+            Session = "umbriel.desktop";
             User = "carjin";
           };
         };
@@ -43,7 +41,6 @@
         localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
       };
 
-      boot.initrd.systemd.enable = true;
       services.logind.settings.Login.HandleLidSwitch = "hibernate"; # "hybrid-sleep";
 
       boot.loader.systemd-boot.enable = true;

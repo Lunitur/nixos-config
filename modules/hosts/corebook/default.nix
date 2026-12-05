@@ -5,8 +5,6 @@
 {
   flake.nixosModules.corebook =
     {
-      config,
-      lib,
       pkgs,
       ...
     }:
@@ -16,8 +14,6 @@
       ];
 
       programs.nix-index-database.comma.enable = true;
-
-      programs.niri.enable = true;
 
       environment.systemPackages = with pkgs; [
         virtiofsd # libvirt folder sharing
@@ -116,7 +112,7 @@
         wayland.enable = true;
         settings = {
           Autologin = {
-            Session = "niri.desktop";
+            Session = "umbriel.desktop";
             User = "carjin";
           };
         };
@@ -128,8 +124,6 @@
         dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
         localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
       };
-
-      boot.initrd.systemd.enable = true;
 
       swapDevices = [ { device = "/var/swapfile"; } ];
       boot.resumeDevice = "/dev/disk/by-uuid/ef200b06-21a4-4383-b8fb-6bb845714809";
@@ -160,23 +154,6 @@
         # Boot-time auto-tune races with TLP and ignores its device exclusions.
         powertop.enable = false;
       };
-
-      home-manager.users.carjin.services.swayidle.timeouts = lib.mkForce [
-        {
-          timeout = 120;
-          command = "${pkgs.brightnessctl}/bin/brightnessctl -s set 10%";
-          resumeCommand = "${pkgs.brightnessctl}/bin/brightnessctl -r";
-        }
-        {
-          timeout = 300;
-          command = "${pkgs.systemd}/bin/loginctl lock-session";
-        }
-        {
-          timeout = 330;
-          command = "${lib.getExe pkgs.niri} msg action power-off-monitors";
-          resumeCommand = "${lib.getExe pkgs.niri} msg action power-on-monitors";
-        }
-      ];
 
       hardware = {
         enableAllFirmware = true;

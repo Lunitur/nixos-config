@@ -50,6 +50,18 @@
         transmission_4-gtk
         dconf
         gedit
+        loupe
+        wlr-randr
+        pavucontrol
+        brightnessctl
+        cliphist
+        wl-clipboard
+        playerctl
+        nautilus
+        mission-center
+        imv
+        sunsetr
+        runapp
         (pkgs.symlinkJoin {
           name = "libreoffice";
           paths = [ pkgs.libreoffice ];

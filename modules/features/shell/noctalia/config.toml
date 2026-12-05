@@ -12,6 +12,30 @@ auto_hide = true
 enabled = true
 reserve_space = false
 
+[idle.behavior.dim]
+timeout = 600
+action = "command"
+command = "brightnessctl -s set 10"
+resume_command = "brightnessctl -r"
+
+[idle.behavior.keyboard-backlight]
+timeout = 150
+action = "command"
+command = "brightnessctl -sd rgb:kbd_backlight set 0"
+resume_command = "brightnessctl -rd rgb:kbd_backlight"
+
+[idle.behavior.lock]
+timeout = 900
+action = "lock"
+
+[idle.behavior.screen-off]
+timeout = 630
+action = "screen_off"
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
@@ -32,7 +56,7 @@ rotation = 0.0
 type = "login_box"
 
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-background_color = "surface_variant"
+background_color = "surface_container"
 background_opacity = 0.88
 background_radius = 12.0
 input_opacity = 1.0
@@ -46,7 +70,7 @@ temperature_night = 3000
 
 [shell]
 font_family = "Iosevka"
-niri_overview_type_to_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
 settings_show_advanced = true
 
 [theme]

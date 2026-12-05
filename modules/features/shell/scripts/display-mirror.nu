@@ -20,30 +20,40 @@ def mirror-pids [] {
 }
 
 def outputs [] {
-    ^niri msg --json outputs | from json
-}
-
-def is-enabled [outputs: record, name: string]: nothing -> bool {
-    let info = ($outputs | get --optional $name)
-    $info != null and (($info | get --optional current_mode) != null)
-}
-
-# Enabled internal panel (eDP/DSI/LVDS), falling back to the focused output.
-def source-output [outputs: record]: nothing -> string {
-    let internal = ($outputs | columns | where { $in =~ '^(eDP|DSI|LVDS)' })
-    let enabled = ($internal | where {|name| is-enabled $outputs $name })
-
-    if ($enabled | is-empty) {
-        ^niri msg --json focused-output | from json | get name
-    } else if ($enabled | any { $in == "eDP-1" }) {
-        "eDP-1"
+    if "UMBRIEL_SOCKET" in $env {
+        ^umbriel outputs --json | from json
     } else {
-        $enabled | first
+        ^niri msg --json outputs | from json | transpose name info
+        | each {|output|
+            {name: $output.name, enabled: ($output.info.current_mode != null)}
+        }
     }
 }
 
-def external-outputs [outputs: record, source: string]: nothing -> list<string> {
-    $outputs | columns | where {|name| $name != $source and $name =~ '^(DP-|HDMI-A-)' }
+def source-output [outputs: list]: nothing -> string {
+    let internal = ($outputs | where enabled | get name | where $it =~ '^(eDP|DSI|LVDS)')
+    if "eDP-1" in $internal {
+        "eDP-1"
+    } else if ($internal | is-not-empty) {
+        $internal | first
+    } else if "UMBRIEL_SOCKET" in $env {
+        $outputs | where focused | get name | first | default ""
+    } else {
+        ^niri msg --json focused-output | from json | get -o name | default ""
+    }
+}
+
+def enable-output [name: string] {
+    if "UMBRIEL_SOCKET" in $env {
+        ^umbriel msg output-enable $name
+        ^umbriel msg dpms-on $name
+    } else {
+        ^niri msg output $name on
+    }
+}
+
+def external-outputs [outputs: list, source: string]: nothing -> list<string> {
+    $outputs | get name | where {|name| $name != $source and $name =~ '^(DP-|HDMI-A-)' }
 }
 
 def pick-target [candidates: list<string>]: nothing -> string {
@@ -51,21 +61,18 @@ def pick-target [candidates: list<string>]: nothing -> string {
         return ($candidates | first)
     }
 
-    let choice = ($candidates | str join (char nl) | ^fuzzel --dmenu --prompt "Mirror on: ")
-    $choice | str trim
+    let choice = ($candidates | str join (char nl) | ^fuzzel --dmenu --prompt "Mirror on: " | complete)
+    $choice.stdout | str trim
 }
 
-# Wait until niri has actually configured the output (e.g. after `on`).
 def wait-enabled [name: string]: nothing -> bool {
-    mut enabled = false
     for _ in 0..20 {
-        if (is-enabled (outputs) $name) {
-            $enabled = true
-            break
+        if (outputs | any {|output| $output.name == $name and $output.enabled }) {
+            return true
         }
         sleep 100ms
     }
-    $enabled
+    false
 }
 
 def main [
@@ -85,6 +92,10 @@ def main [
 
     let outs = (outputs)
     let source = (source-output $outs)
+    if ($source | is-empty) {
+        notify "No active display to mirror."
+        exit 1
+    }
 
     let chosen = if $target != null {
         $target
@@ -102,7 +113,7 @@ def main [
         return
     }
 
-    if not ($outs | columns | any { $in == $chosen }) or $chosen == $source {
+    if $chosen == $source or $chosen not-in ($outs | get name) {
         notify $"($chosen) is not a connected external display."
         exit 1
     }
@@ -112,7 +123,7 @@ def main [
         ^pkill -x wl-mirror
     }
 
-    ^niri msg output $chosen on | ignore
+    enable-output $chosen | ignore
     if not (wait-enabled $chosen) {
         notify $"Could not enable ($chosen)."
         exit 1

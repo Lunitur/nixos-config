@@ -88,9 +88,9 @@
       services.udev.extraRules = ''
         KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{serial}=="*vial:f64c2b3c*", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
         KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
+        SUBSYSTEM=="drm", KERNEL=="card[0-9]|card[0-9][0-9]", KERNELS=="0000:06:00.0", SYMLINK+="dri/victus-amd"
+        SUBSYSTEM=="drm", KERNEL=="card[0-9]|card[0-9][0-9]", KERNELS=="0000:01:00.0", SYMLINK+="dri/victus-nvidia"
       '';
-
-      programs.niri.enable = true;
 
       environment.systemPackages = with pkgs; [
         multimonitor
@@ -110,8 +110,6 @@
       systemd.tmpfiles.rules = [
         "L+ /usr/bin/umu-run - - - - /run/current-system/sw/bin/umu-run"
       ];
-
-      boot.initrd.systemd.enable = true;
 
       networking.extraHosts = ''
         127.0.0.1 irc.local
@@ -135,7 +133,8 @@
       };
 
       environment.sessionVariables = {
-        WLR_DRM_DEVICES = "/dev/dri/by-path/pci-0000:06:00.0-card:/dev/dri/by-path/pci-0000:01:00.0-card";
+        # wlroots uses colons to separate devices.
+        WLR_DRM_DEVICES = "/dev/dri/victus-amd:/dev/dri/victus-nvidia";
       };
 
       # programs.gamescope = {
@@ -180,7 +179,7 @@
         settings = {
           Autologin = {
             # Session = "hyprland-uwsm.desktop";
-            Session = "niri.desktop";
+            Session = "umbriel.desktop";
             User = "carjin";
           };
         };

@@ -44,11 +44,6 @@ in
           "tray"
         ];
 
-        "niri/workspaces" = {
-          all-outputs = false;
-          format = "{name}";
-        };
-
         "wlr/taskbar" = {
           format = "{icon}";
           tooltip-format = "{title} | {app_id}";

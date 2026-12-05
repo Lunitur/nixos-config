@@ -82,8 +82,6 @@
         };
       };
 
-      programs.niri.enable = true;
-
       # The current kernel lacks legacy iptables support.
       virtualisation.waydroid.package = pkgs.waydroid-nftables;
 
@@ -101,12 +99,6 @@
         };
       };
 
-      nixpkgs.overlays = [
-        (final: prev: {
-          niri = inputs.self.packages.${prev.stdenv.hostPlatform.system}.niri-cerberus;
-        })
-      ];
-
       services.printing = {
         enable = true;
         drivers = with pkgs; [
@@ -120,7 +112,7 @@
         enable = true;
         wayland.enable = true;
         settings.Autologin = {
-          Session = "niri.desktop";
+          Session = "umbriel.desktop";
           User = "carjin";
         };
       };

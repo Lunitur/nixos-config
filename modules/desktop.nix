@@ -14,6 +14,7 @@
         inputs.self.nixosModules.common-fonts
         inputs.self.nixosModules.common-scripts
         inputs.self.nixosModules.common-theme-stylix
+        inputs.self.nixosModules.desktop-umbriel
         # inputs.self.nixosModules.features-desktop-uwsm
         # inputs.self.nixosModules.features-desktop-wlr
         inputs.self.nixosModules.hardware-audio
@@ -55,7 +56,7 @@
       inputs.self.homeModules.common-dotfiles
       inputs.self.homeModules.common-fonts
       inputs.self.homeModules.common-theme-stylix
-      inputs.self.homeModules.desktop-niri
+      inputs.self.homeModules.desktop-umbriel
       inputs.self.homeModules.desktop-packages
       inputs.self.homeModules.desktop-waybar
       inputs.self.homeModules.mcp-servers

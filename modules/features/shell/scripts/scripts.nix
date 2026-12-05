@@ -29,7 +29,6 @@
             lib.makeBinPath [
               fuzzel
               libnotify
-              niri
               procps
               wl-mirror
             ]
