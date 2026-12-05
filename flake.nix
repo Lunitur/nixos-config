@@ -33,7 +33,6 @@
 
     vayu = {
       url = "path:/home/carjin/projects/nixos-hardware-vayu";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     home-manager = {

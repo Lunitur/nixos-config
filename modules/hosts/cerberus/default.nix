@@ -31,6 +31,9 @@
       };
       systemd.services.nix-daemon.unitConfig.RequiresMountsFor = [ "/nix/var/nix/builds" ];
 
+      boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+      boot.binfmt.preferStaticEmulators = true;
+
       boot.kernel.sysctl = {
         # Bound writeback bursts independently of RAM size; byte/ratio knobs are exclusive.
         "vm.dirty_background_ratio" = lib.mkForce null;
