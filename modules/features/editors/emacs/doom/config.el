@@ -223,12 +223,12 @@ explicit-shell-file-name "/run/current-system/sw/bin/nu"
     :stream t
     :models '(qwen3-coder-next))
 
-  (gptel-make-openai "Inkling 2 Mini"
+  (gptel-make-openai "Qwen4 35B-A3B"
     :host "127.0.0.1:8081"
     :protocol "http"
     :key nil
     :stream t
-    :models '((inkling-2-mini
+    :models '((qwen4-35b-a3b
                :capabilities (tool-use media)
                :mime-types ("image/jpeg" "image/png")
                :context-window 262.144))))

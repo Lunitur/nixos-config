@@ -16,8 +16,8 @@
           src = pkgs.fetchFromGitHub {
             owner = "pystardust";
             repo = "ani-cli";
-            tag = "v4.14";
-            hash = "sha256-OyCKDN89sBz59+3JncMDyNOq8UMqqjara+A0Owo3oko=";
+            tag = "v5.2";
+            hash = "sha256-itJRdhZpB1iaisDnU6kCAwLvKiwGZH05+ik292HS4LU=";
           };
           nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
           postInstall = (old.postInstall or "") + ''

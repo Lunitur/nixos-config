@@ -9,6 +9,7 @@
     {
       imports = [
         inputs.self.nixosModules.anarhizam-org
+        inputs.self.nixosModules.antivirus
         inputs.self.nixosModules.avahi
         inputs.self.nixosModules.common-fonts
         inputs.self.nixosModules.common-scripts

@@ -257,16 +257,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795639408,
-        "narHash": "sha256-ihrAVf1Yi0TTU1vIf8+YEuLgy22IXzPVbM11yap2zbM=",
+        "lastModified": 1796386482,
+        "narHash": "sha256-XjLgKkV+xOYWYCCgNml8bxA96zAwkPXLPqoy6dAbGxE=",
         "owner": "gufo-org",
         "repo": "gufo",
-        "rev": "684b716a567aee9e016cbe1e4fec22ae9344a7e8",
+        "rev": "37f2000f4a46aea9a63e481c1fa26c7b014d4f21",
         "type": "github"
       },
       "original": {
         "owner": "gufo-org",
-        "ref": "v0.37.0",
+        "ref": "v0.40.0",
         "repo": "gufo",
         "type": "github"
       }
