@@ -76,7 +76,7 @@
 
             let emacs_env = $"($nu.home-dir)/Nextcloud/env/emacs.env"
             if ($emacs_env | path exists) {
-              open $emacs_env | lines | parse "{key}={value}" | transpose -r | into record | load-env
+                open $emacs_env | load-env
             }
           '';
           shellAliases = {
@@ -91,7 +91,7 @@
             pkgs = "hx ~/nixos/users/carjin/packages.nix";
             nixos-switch = "nh os switch ~/nixos";
             nixos = "hx ~/nixos";
-            lls = "ls -l | reject target num_links inode readonly created accessed";
+            # lls = "ls -l | reject target num_links inode readonly created accessed";
             nix-repl = "nixos-rebuild repl --flake ~/nixos#${osConfig.networking.hostName}";
             nix-eval = "nix eval ~/nixos/#nixosConfigurations.${osConfig.networking.hostName}.config.system.build.toplevel.drvPath";
             nh-victus = "nh os switch ~/nixos -- --substituters \"http://cache.nixos.org http://victus\" ";
