@@ -18,12 +18,6 @@ action = "command"
 command = "brightnessctl -s set 10"
 resume_command = "brightnessctl -r"
 
-[idle.behavior.keyboard-backlight]
-timeout = 150
-action = "command"
-command = "brightnessctl -sd rgb:kbd_backlight set 0"
-resume_command = "brightnessctl -rd rgb:kbd_backlight"
-
 [idle.behavior.lock]
 timeout = 900
 action = "lock"
