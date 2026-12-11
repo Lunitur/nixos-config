@@ -53,6 +53,7 @@
         kdePackages.ghostwriter
         jetbrains.pycharm
         mfcl3730cdnlpr
+        rnote
       ];
 
       home-manager.users.carjin = {
