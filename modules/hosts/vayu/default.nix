@@ -13,8 +13,17 @@
         inputs.self.nixosModules.user-carjin
       ];
 
+      nixpkgs.overlays = [ inputs.self.overlays.phosh ];
+
       # Keep cached GNOME/Phosh packages instead of rebuilding them for theme changes.
       stylix.overlays.enable = false;
+
+      programs.dconf.profiles.user.databases = [
+        {
+          settings."mobi/phosh/shell".shell-layout = "device";
+          lockAll = true;
+        }
+      ];
 
       users.users.root.openssh.authorizedKeys.keys =
         config.users.users.carjin.openssh.authorizedKeys.keys;
@@ -81,20 +90,6 @@
             ];
           };
         };
-
-      home-manager.users.carjin.systemd.user.services.signal-desktop = {
-        Unit = {
-          Description = "Signal background messaging";
-          After = [ "graphical-session.target" ];
-          PartOf = [ "graphical-session.target" ];
-        };
-        Service = {
-          ExecStart = "${pkgs.signal-desktop}/bin/signal-desktop --ozone-platform=wayland --start-in-tray";
-          Restart = "always";
-          RestartSec = 5;
-        };
-        Install.WantedBy = [ "graphical-session.target" ];
-      };
 
       environment.systemPackages = with pkgs; [
         btrfs-progs

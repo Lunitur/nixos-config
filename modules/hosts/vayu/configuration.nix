@@ -9,6 +9,7 @@
     imports = [
       inputs.self.nixosModules.all
       inputs.self.nixosModules.network-base
+      inputs.self.nixosModules.waydroid
       inputs.home-manager.nixosModules.default
       inputs.vayu.nixosModules.vayu
       inputs.vayu.nixosModules.renegade
