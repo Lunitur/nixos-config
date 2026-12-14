@@ -3,7 +3,7 @@
   flake.nixosModules.vayu = {
     hardware.vayu = {
       enable = true;
-      camera.enable = false;
+      camera.enable = true;
       bootHardening.enable = true;
       usbGadget.enable = true;
       kernel.ccache.enable = true;

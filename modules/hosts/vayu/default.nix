@@ -13,7 +13,16 @@
         inputs.self.nixosModules.user-carjin
       ];
 
-      nixpkgs.overlays = [ inputs.self.overlays.phosh ];
+      nixpkgs.overlays = lib.mkAfter [
+        inputs.self.overlays.phosh
+        # Keep the camera stack on libcamera 0.7 until Vayu's autofocus patch supports 0.8.
+        (_: prev: {
+          inherit (inputs.vayu.packages.aarch64-linux) vayuLibcamera;
+          vayuPipewire = prev.vayuPipewire.overrideAttrs (old: {
+            patches = builtins.filter (p: baseNameOf (toString p) != "libcamera-0.8-compat.patch") old.patches;
+          });
+        })
+      ];
 
       # Keep cached GNOME/Phosh packages instead of rebuilding them for theme changes.
       stylix.overlays.enable = false;
