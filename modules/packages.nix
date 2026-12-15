@@ -17,6 +17,12 @@
             ammonite = ammonites.ammonite_3_5;
           }
           // ammonites
+          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+            qwen-asr = pkgs.callPackage ./_packages/qwen-asr { };
+          }
+          // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+            qwen-asr-gpu = pkgs.callPackage ./_packages/qwen-asr { rocmSupport = true; };
+          }
           // lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86 {
             madbfs = pkgs.callPackage ./_packages/madbfs { };
             mfcl3730cdn-driver = brother.driver;
