@@ -4,7 +4,6 @@
     hardware.vayu = {
       enable = true;
       camera.enable = true;
-      bootHardening.enable = true;
       usbGadget.enable = true;
       kernel.ccache.enable = true;
       # Cross-build only the kernel; userspace keeps native aarch64 cache packages.
