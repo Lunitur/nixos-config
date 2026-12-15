@@ -2,6 +2,11 @@
   description = "Nixos config flake";
 
   inputs = {
+    apklayer = {
+      url = "github:erfanoabdi/apklayer/v0.5.19";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     hashcards = {
       url = "github:eudoxia0/hashcards/master";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

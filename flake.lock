@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "apklayer": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797274707,
+        "narHash": "sha256-s64jmIOPIzrZzYsbRN8eA9OYdNG+RQb/3gnhKbYxVpw=",
+        "owner": "erfanoabdi",
+        "repo": "apklayer",
+        "rev": "fbb5aab211757ca8f672713fc783d7972767f175",
+        "type": "github"
+      },
+      "original": {
+        "owner": "erfanoabdi",
+        "ref": "v0.5.19",
+        "repo": "apklayer",
+        "type": "github"
+      }
+    },
     "audio-cpp": {
       "inputs": {
         "nixpkgs": [
@@ -528,6 +549,7 @@
     },
     "root": {
       "inputs": {
+        "apklayer": "apklayer",
         "flake-parts": "flake-parts",
         "gufo": "gufo",
         "hashcards": "hashcards",

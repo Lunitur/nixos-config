@@ -5,11 +5,12 @@
     modules = [ inputs.self.nixosModules.vayu ];
   };
 
-  flake.nixosModules.vayu = {
+  flake.nixosModules.vayu = { pkgs, ... }: {
     imports = [
       inputs.self.nixosModules.all
       inputs.self.nixosModules.network-base
       inputs.self.nixosModules.waydroid
+      inputs.apklayer.nixosModules.default
       inputs.home-manager.nixosModules.default
       inputs.vayu.nixosModules.vayu
       inputs.vayu.nixosModules.renegade
@@ -20,6 +21,13 @@
       inputs.self.nixosModules.common-theme-stylix
 
     ];
+
+    programs.apklayer = {
+      enable = true;
+      # The Slint manager is expensive to compile on vayu's emulated ARM builder.
+      manager = null;
+    };
+    environment.systemPackages = [ pkgs.desktop-file-utils ];
 
     home-manager = {
       extraSpecialArgs = {
