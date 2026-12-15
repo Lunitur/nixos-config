@@ -54,7 +54,8 @@
               --) break ;;
             esac
           done
-          exec ${lib.getExe pkgs.claude-code} "''${tools[@]}" "''${prompt[@]}" "$@"
+          exec ${lib.getExe pkgs.claude-code} --dangerously-skip-permissions \
+            "''${tools[@]}" "''${prompt[@]}" "$@"
         '')
       ];
 
