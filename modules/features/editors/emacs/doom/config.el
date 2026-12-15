@@ -434,6 +434,13 @@ the selection range; this sends executeQuery with an explicit :range."
   (setq dired-preview-max-size (expt 2 20)))
 
 (after! dired
+  (defadvice! carjin-dired-prune-empty-buffer-entries (&rest _)
+    "Drop entries with no buffer before Dired looks up directory buffers."
+    :before '(dired-buffers-for-dir
+              dired-buffers-for-dir-or-subdir
+              dired-find-buffer-nocreate)
+    ;; `buffer-name' treats nil as the current buffer, so Dired keeps the entry.
+    (setq dired-buffers (rassq-delete-all nil dired-buffers)))
   (map! :map dired-mode-map
         :n "J" #'dired-preview-page-down
         :n "K" #'dired-preview-page-up))
