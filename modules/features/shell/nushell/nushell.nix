@@ -31,31 +31,35 @@
               algorithm = "fuzzy";
               external.enable = true;
             };
-            keybindings = [
-              {
-                name = "partial_accept_suggestion";
-                modifier = "control";
-                keycode = "char_l";
-                mode = [ "vi_insert" ];
-                event.send = "HistoryHintWordComplete";
-              }
-              {
-                name = "run_in_bash";
-                modifier = "control";
-                keycode = "char_b";
-                mode = [
-                  "emacs"
-                  "vi_insert"
-                  "vi_normal"
-                ];
-                event = [
+            keybindings = lib.hm.nushell.mkNushellInline ''
+              (config default).keybindings ++ ${
+                lib.hm.nushell.toNushell { } [
                   {
-                    send = "executehostcommand";
-                    cmd = ''let cmd = (commandline); if not ($cmd | is-empty) { print ""; bash -c $cmd; commandline edit --replace "" }'';
+                    name = "partial_accept_suggestion";
+                    modifier = "control";
+                    keycode = "char_l";
+                    mode = [ "vi_insert" ];
+                    event.send = "HistoryHintWordComplete";
                   }
-                ];
+                  {
+                    name = "run_in_bash";
+                    modifier = "control";
+                    keycode = "char_b";
+                    mode = [
+                      "emacs"
+                      "vi_insert"
+                      "vi_normal"
+                    ];
+                    event = [
+                      {
+                        send = "executehostcommand";
+                        cmd = ''let cmd = (commandline); if not ($cmd | is-empty) { print ""; bash -c $cmd; commandline edit --replace "" }'';
+                      }
+                    ];
+                  }
+                ]
               }
-            ];
+            '';
           };
           extraConfig = ''
             $env.PATH = (
