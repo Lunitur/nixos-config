@@ -38,7 +38,7 @@
       useGlobalPkgs = true;
       users.carjin = {
         imports = [
-          inputs.self.homeModules.all
+          inputs.self.homeModules.user-carjin
           inputs.self.homeModules.common-dotfiles
           inputs.self.homeModules.git
           inputs.self.homeModules.helix
@@ -49,10 +49,7 @@
           inputs.self.homeModules.starship
           inputs.self.homeModules.yazi
         ];
-        home.username = "carjin";
-        home.homeDirectory = "/home/carjin";
         home.stateVersion = "26.05";
-        programs.home-manager.enable = true;
       };
     };
   };

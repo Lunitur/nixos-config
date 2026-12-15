@@ -15,12 +15,6 @@
           enable = true;
         };
       };
-      users.users.carjin = {
-        extraGroups = [
-          "scanner"
-          "lp"
-        ];
-      };
       environment.systemPackages = with pkgs; [
         simple-scan
       ];

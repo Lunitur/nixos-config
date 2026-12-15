@@ -115,8 +115,6 @@
         127.0.0.1 irc.local
       '';
 
-      users.users.carjin.extraGroups = [ "adbusers" ];
-
       services.printing.enable = true;
       services.printing.drivers = with pkgs; [
         mfcl3730cdnlpr

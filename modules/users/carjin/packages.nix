@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.homeModules.desktop-packages =
+  flake.homeModules.packages-carjin =
     {
       pkgs,
       ...

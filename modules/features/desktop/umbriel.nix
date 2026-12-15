@@ -7,6 +7,7 @@
 
   flake.homeModules.desktop-umbriel =
     {
+      config,
       lib,
       osConfig,
       pkgs,
@@ -168,7 +169,7 @@
         keybinds = {
           "Mod+Ctrl+W" = spawn "noctalia msg nightlight-toggle";
           "Mod+G" =
-            spawn "footclient -D ${osConfig.users.users.carjin.home}/nixos -a gemini-chat gemini -m gemini-3-flash-preview";
+            spawn "footclient -D ${config.home.homeDirectory}/nixos -a gemini-chat gemini -m gemini-3-flash-preview";
           "Mod+Shift+G" = spawn "gemini-webapp";
           "Mod+B" = spawn (
             "nu -c "

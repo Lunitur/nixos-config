@@ -10,7 +10,8 @@
     {
       imports = [
         inputs.self.nixosModules.user-carjin
-        inputs.self.nixosModules.jupyter
+        inputs.self.nixosModules.user-lsimek
+        inputs.self.nixosModules.jupyter-carjin
       ];
 
       boot.tmp = {
@@ -113,14 +114,7 @@
       };
 
       services.xserver.enable = true;
-      services.displayManager.sddm = {
-        enable = true;
-        wayland.enable = true;
-        settings.Autologin = {
-          Session = "umbriel.desktop";
-          User = "carjin";
-        };
-      };
+      services.displayManager.noctalia-greeter.enable = true;
 
       programs.wireshark.enable = true;
 

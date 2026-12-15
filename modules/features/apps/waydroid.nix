@@ -12,7 +12,5 @@
       environment.systemPackages = with pkgs; [
         android-tools
       ];
-
-      users.users.carjin.extraGroups = [ "adbusers" ];
     };
 }

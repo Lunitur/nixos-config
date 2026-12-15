@@ -24,13 +24,10 @@
             users = {
               carjin = {
                 imports = [
+                  inputs.self.homeModules.user-carjin
                   inputs.self.homeModules.server
-                  inputs.self.homeModules.all
                 ];
-                home.username = "carjin";
-                home.homeDirectory = "/home/carjin";
                 home.stateVersion = "23.11";
-                programs.home-manager.enable = true;
               };
             };
 

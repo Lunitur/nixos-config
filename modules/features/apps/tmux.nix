@@ -41,10 +41,4 @@
         };
       };
     };
-
-  flake.nixosModules.tmux =
-    { pkgs, ... }:
-    {
-      users.users.carjin.linger = true;
-    };
 }

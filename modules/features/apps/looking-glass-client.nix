@@ -36,8 +36,8 @@
       environment.systemPackages = [ pathed-lg ];
 
       # Clear stale user fontconfig cache on rebuild
-      system.activationScripts.looking-glass-fonts.text = ''
-        rm -rf /home/carjin/.cache/fontconfig
-      '';
+      # system.activationScripts.looking-glass-fonts.text = ''
+      #   rm -rf /home/carjin/.cache/fontconfig
+      # '';
     };
 }

@@ -20,14 +20,7 @@ def mirror-pids [] {
 }
 
 def outputs [] {
-    if "UMBRIEL_SOCKET" in $env {
-        ^umbriel outputs --json | from json
-    } else {
-        ^niri msg --json outputs | from json | transpose name info
-        | each {|output|
-            {name: $output.name, enabled: ($output.info.current_mode != null)}
-        }
-    }
+    ^umbriel outputs --json | from json
 }
 
 def source-output [outputs: list]: nothing -> string {
@@ -36,20 +29,14 @@ def source-output [outputs: list]: nothing -> string {
         "eDP-1"
     } else if ($internal | is-not-empty) {
         $internal | first
-    } else if "UMBRIEL_SOCKET" in $env {
-        $outputs | where focused | get name | first | default ""
     } else {
-        ^niri msg --json focused-output | from json | get -o name | default ""
+        $outputs | where focused | get name | first | default ""
     }
 }
 
 def enable-output [name: string] {
-    if "UMBRIEL_SOCKET" in $env {
-        ^umbriel msg output-enable $name
-        ^umbriel msg dpms-on $name
-    } else {
-        ^niri msg output $name on
-    }
+    ^umbriel msg output-enable $name
+    ^umbriel msg dpms-on $name
 }
 
 def external-outputs [outputs: list, source: string]: nothing -> list<string> {

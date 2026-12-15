@@ -27,8 +27,6 @@
         powertop # Diagnostics only; TLP owns power tuning.
       ];
 
-      users.users.carjin.extraGroups = [ "adbusers" ];
-
       services.upower.enable = true;
 
       services.postgresql = {

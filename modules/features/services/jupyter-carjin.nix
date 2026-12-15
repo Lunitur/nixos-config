@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.nixosModules.jupyter =
+  flake.nixosModules.jupyter-carjin =
     {
       config,
       lib,

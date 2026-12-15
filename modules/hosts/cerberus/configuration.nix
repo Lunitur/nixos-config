@@ -24,13 +24,17 @@
           };
           users.carjin = {
             imports = [
-              inputs.self.homeModules.desktop
-              inputs.self.homeModules.all
+              inputs.self.homeModules.user-carjin
+              inputs.self.homeModules.desktop-carjin
             ];
-            home.username = "carjin";
-            home.homeDirectory = "/home/carjin";
             home.stateVersion = "26.05";
-            programs.home-manager.enable = true;
+          };
+
+          users.lsimek = {
+            imports = [
+              inputs.self.homeModules.user-lsimek
+              inputs.self.homeModules.desktop-lsimek
+            ];
           };
 
           backupFileExtension = "backup";
