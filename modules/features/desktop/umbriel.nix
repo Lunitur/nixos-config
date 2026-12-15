@@ -178,6 +178,7 @@
           "Mod+Tab" = bindOnce "overview-toggle";
           "Ctrl+Alt+Delete" = bindOnce "session-quit";
           "Mod+S" = screenshot "region";
+          "Mod+Shift+S" = screenshot "annotate";
           "Mod+Ctrl+S" = screenshot "fullscreen";
           "Mod+Alt+S" = screenshot "window";
 
