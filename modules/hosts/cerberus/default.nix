@@ -54,6 +54,7 @@
         jetbrains.pycharm
         mfcl3730cdnlpr
         rnote
+        inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.qwen-asr-gpu
       ];
 
       home-manager.users.carjin = {
