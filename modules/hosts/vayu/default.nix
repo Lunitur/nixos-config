@@ -13,6 +13,10 @@
         inputs.self.nixosModules.user-carjin
       ];
 
+      users.users.carjin.openssh.authorizedKeys.keys = [
+        ''restrict,from="100.116.188.233,fd27:e52a:4696:f40:2d36:af49:32ac:e3b0",command="internal-sftp -d /home/carjin" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIErwFR+eHC86YIps/ArjP0PPwkGUgoZpma370XmT9aOs victus-vayu''
+      ];
+
       nixpkgs.overlays = lib.mkAfter [ inputs.self.overlays.phosh ];
 
       # Keep cached GNOME/Phosh packages instead of rebuilding them for theme changes.

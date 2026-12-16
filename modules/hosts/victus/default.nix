@@ -31,6 +31,10 @@
           host = "cerberus.netbird.selfhosted";
           identityFile = "%h/.ssh/cerberus";
         };
+        hosts.vayu = {
+          host = "vayu.netbird.selfhosted";
+          identityFile = "%h/.ssh/vayu";
+        };
       };
 
       programs.nix-index-database.comma.enable = true;
