@@ -17,11 +17,21 @@
       imports = [
         inputs.self.nixosModules.user-carjin
         inputs.self.nixosModules.looking-glass-client
+        inputs.self.nixosModules.sshfs-home
       ];
 
       users.users.carjin.openssh.authorizedKeys.keys = [
-        ''restrict,from="100.116.106.22,fd27:e52a:4696:f40:b312:e96e:2543:aaa0",command="internal-sftp -d /home/carjin/Downloads" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILRw8mlKrM/inYIe5hHjo9bIafWh6oDdfLsavnvYhI47 cerberus-victus-downloads''
+        ''restrict,from="100.116.106.22,fd27:e52a:4696:f40:b312:e96e:2543:aaa0",command="internal-sftp -d /home/carjin" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILRw8mlKrM/inYIe5hHjo9bIafWh6oDdfLsavnvYhI47 cerberus-victus-downloads''
       ];
+
+      services.sshfs-home = {
+        enable = true;
+        user = "carjin";
+        hosts.cerberus = {
+          host = "cerberus.netbird.selfhosted";
+          identityFile = "%h/.ssh/cerberus";
+        };
+      };
 
       programs.nix-index-database.comma.enable = true;
 

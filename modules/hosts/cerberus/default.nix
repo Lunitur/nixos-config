@@ -12,6 +12,7 @@
         inputs.self.nixosModules.user-carjin
         inputs.self.nixosModules.user-lsimek
         inputs.self.nixosModules.jupyter-carjin
+        inputs.self.nixosModules.sshfs-home
       ];
 
       boot.tmp = {
@@ -58,33 +59,17 @@
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.qwen-asr-gpu
       ];
 
-      home-manager.users.carjin = {
-        home.packages = [ pkgs.sshfs ];
+      users.users.carjin.openssh.authorizedKeys.keys = [
+        ''restrict,from="100.116.188.233,fd27:e52a:4696:f40:2d36:af49:32ac:e3b0",command="internal-sftp -d /home/carjin" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOCGYT0dI4nD7CgANdciJDAO3okPOXciuPFhToT5p4uC victus-cerberus''
+      ];
 
-        # The private key stays in ~/.ssh/victus-downloads, outside the Nix store.
-        systemd.user.services.victus-downloads = {
-          Unit = {
-            Description = "Victus Downloads via SSHFS";
-            StartLimitIntervalSec = 0;
-          };
-          Service = {
-            Type = "exec";
-            Environment = "PATH=/run/wrappers/bin:${pkgs.openssh}/bin";
-            ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/mnt/victus-downloads";
-            ExecStart = lib.concatStringsSep " " [
-              "${pkgs.sshfs}/bin/sshfs -f -F /dev/null"
-              "carjin@victus.netbird.selfhosted:/home/carjin/Downloads %h/mnt/victus-downloads"
-              "-o IdentityFile=%h/.ssh/victus-downloads,IdentitiesOnly=yes,IdentityAgent=none,BatchMode=yes"
-              "-o StrictHostKeyChecking=yes,UserKnownHostsFile=%h/.ssh/known_hosts"
-              "-o delay_connect,reconnect,ServerAliveInterval=15,ServerAliveCountMax=3,ConnectTimeout=10,idmap=user"
-            ];
-            ExecStop = "/run/wrappers/bin/fusermount3 -u %h/mnt/victus-downloads";
-            ExecStopPost = "-/run/wrappers/bin/fusermount3 -uz %h/mnt/victus-downloads";
-            Restart = "always";
-            RestartSec = 15;
-            TimeoutStopSec = 15;
-          };
-          Install.WantedBy = [ "default.target" ];
+      services.sshfs-home = {
+        enable = true;
+        user = "carjin";
+        hosts.victus = {
+          host = "victus.netbird.selfhosted";
+          # The private key stays in ~/.ssh/victus-downloads, outside the Nix store.
+          identityFile = "%h/.ssh/victus-downloads";
         };
       };
 
