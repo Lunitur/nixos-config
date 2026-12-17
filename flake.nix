@@ -37,7 +37,7 @@
     };
 
     vayu = {
-      url = "path:/home/carjin/projects/nixos-hardware-vayu";
+      url = "git+file:///home/carjin/projects/nixos-hardware-vayu?ref=main";
     };
 
     home-manager = {
