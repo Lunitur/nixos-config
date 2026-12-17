@@ -76,6 +76,8 @@
       # The current kernel lacks legacy iptables support.
       virtualisation.waydroid.package = pkgs.waydroid-nftables;
 
+      programs.rog-control-center.enable = true;
+
       systemd.services.waydroid-container = {
         path = [
           (pkgs.callPackage ../../_packages/waydroid-sensors { })
