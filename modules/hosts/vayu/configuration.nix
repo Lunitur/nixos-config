@@ -9,7 +9,7 @@
     imports = [
       inputs.self.nixosModules.all
       inputs.self.nixosModules.network-base
-      inputs.self.nixosModules.waydroid
+      # inputs.self.nixosModules.waydroid
       inputs.apklayer.nixosModules.default
       inputs.home-manager.nixosModules.default
       inputs.vayu.nixosModules.vayu
@@ -23,7 +23,7 @@
     ];
 
     programs.apklayer = {
-      enable = true;
+      enable = false;
       # The Slint manager is expensive to compile on vayu's emulated ARM builder.
       manager = null;
     };
