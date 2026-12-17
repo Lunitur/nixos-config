@@ -89,7 +89,9 @@
                     "${hostCfg.user}@${hostCfg.host}:${hostCfg.path} ${hostCfg.mountPoint}"
                     "-o IdentityFile=${hostCfg.identityFile},IdentitiesOnly=yes,IdentityAgent=none,BatchMode=yes"
                     "-o StrictHostKeyChecking=yes,UserKnownHostsFile=%h/.ssh/known_hosts"
-                    "-o delay_connect,reconnect,ServerAliveInterval=15,ServerAliveCountMax=3,ConnectTimeout=10,idmap=user"
+                    # No delay_connect: a failed SSH connection must not leave a dead
+                    # FUSE mount in $HOME, which hangs every listing of the home dir.
+                    "-o reconnect,ServerAliveInterval=15,ServerAliveCountMax=3,ConnectTimeout=10,idmap=user"
                   ]
                   ++ map (opt: "-o ${opt}") hostCfg.extraOptions
                 );
