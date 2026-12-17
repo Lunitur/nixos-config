@@ -3,7 +3,7 @@
   flake.homeModules.zsh =
     { config, lib, ... }:
     let
-      colors = import ../../common/theme/_green.nix;
+      colors = config.theme.colors;
     in
     {
       programs.carapace = {
@@ -35,11 +35,11 @@
             builtin = "fg=#${colors.info}";
             command = "fg=#${colors.text}";
             comment = "fg=#${colors.grey-light}";
-            function = "fg=#${colors.warning}";
+            function = "fg=#${colors.magenta}";
             path = "fg=#${colors.info}";
             redirection = "fg=#${colors.yellow}";
-            "single-quoted-argument" = "fg=#${colors.success}";
-            "double-quoted-argument" = "fg=#${colors.success}";
+            "single-quoted-argument" = "fg=#${colors.orange}";
+            "double-quoted-argument" = "fg=#${colors.orange}";
             "unknown-token" = "fg=#${colors.error}";
           };
         };

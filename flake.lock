@@ -738,8 +738,8 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797315195,
-        "narHash": "sha256-XLRezJ+o8BhK6E0bDQBo/Wa7r4gJi2KBpR9yohp4lsY=",
+        "lastModified": 1797383507,
+        "narHash": "sha256-K2atShqph3nELn5q4KTK6Vjy++pWQlQixPtqgpcw4ag=",
         "path": "/home/carjin/projects/nixos-hardware-vayu",
         "type": "path"
       },

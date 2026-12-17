@@ -1,31 +1,51 @@
 { ... }:
 {
   flake.homeModules.common-theme-stylix =
-    { config, pkgs, ... }:
+    { config, lib, ... }:
+    let
+      colors = config.lib.stylix.colors;
+    in
     {
-      # gtk.gtk4.theme = config.gtk.theme;
-      stylix.targets = {
+      options.theme.colors = lib.mkOption {
+        description = "Semantic aliases for the active Stylix palette (hex without #).";
+        type = lib.types.attrsOf lib.types.str;
+        default = {
+          background = colors.base00;
+          mantle = colors.base01;
+          grey-dark = colors.base02;
+          grey = colors.base03;
+          grey-light = colors.base04;
+          text = colors.base05;
+          primary-pale = colors.base06;
+          highlight = colors.base07;
+          error = colors.red;
+          orange = colors.orange;
+          yellow = colors.yellow;
+          primary = colors.green;
+          secondary = colors.blue;
+          info = colors.cyan;
+          magenta = colors.magenta;
+          brown = colors.brown;
+        };
+      };
+
+      config.stylix.targets = {
         firefox.profileNames = [
           "default"
           "clean"
         ];
-        # Unused in this profile (rofi.nix is not imported); stylix still sets
-        # the renamed `programs.rofi.font` option, which warns on every eval.
+        # rofi is not used; disabling it avoids warnings from its renamed options.
         rofi.enable = false;
-        waybar.enable = false;
+        # Noctalia exports its own theme; Stylix otherwise replaces it.
+        noctalia.enable = false;
       };
     };
 
   flake.nixosModules.common-theme-stylix =
     {
-      config,
-      lib,
       pkgs,
       ...
     }:
-    let
-      colors = import ./_green.nix;
-    in
     {
       programs.dconf.enable = true;
       gtk.iconCache.enable = true;
@@ -33,27 +53,7 @@
       stylix = {
         enable = true;
         polarity = "dark";
-        base16Scheme = {
-          scheme = colors.scheme;
-          author = colors.author;
-
-          base00 = colors.background;
-          base01 = colors.mantle;
-          base02 = colors.grey-dark;
-          base03 = colors.grey;
-          base04 = colors.grey-light;
-          base05 = colors.text;
-          base06 = colors.primary-pale;
-          base07 = colors.highlight;
-          base08 = colors.error;
-          base09 = colors.success;
-          base0A = colors.yellow;
-          base0B = colors.secondary;
-          base0C = colors.info;
-          base0D = colors.primary;
-          base0E = colors.warning;
-          base0F = colors.purple;
-        };
+        base16Scheme = import ./palettes/_green.nix;
 
         cursor = {
           name = "DMZ-Black";

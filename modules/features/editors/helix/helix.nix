@@ -1,10 +1,7 @@
 { ... }:
 {
   flake.homeModules.helix =
-    { pkgs, lib, ... }:
-    let
-      colors = import ../../common/theme/_green.nix;
-    in
+    { pkgs, ... }:
     {
       programs.helix = {
         enable = true;
@@ -109,21 +106,10 @@
           ];
         };
         settings = {
-          theme = lib.mkForce "tokyonight-black";
           editor.lsp = {
             display-inlay-hints = true;
           };
           editor.soft-wrap.enable = true;
-        };
-        themes = {
-          tokyonight-black = {
-            inherits = "tokyonight";
-            "ui.background".bg = "#${colors.background}";
-          };
-          autumn_night_transparent = {
-            "inherits" = "autumn_night";
-            "ui.background" = { };
-          };
         };
       };
 

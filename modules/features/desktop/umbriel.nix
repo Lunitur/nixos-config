@@ -14,7 +14,7 @@
       ...
     }:
     let
-      theme = import ../common/theme/_green.nix;
+      theme = config.theme.colors;
       host = osConfig.networking.hostName;
       bindOnce = action: {
         inherit action;

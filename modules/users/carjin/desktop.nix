@@ -9,7 +9,6 @@
         inputs.self.homeModules.common-theme-stylix
         inputs.self.homeModules.desktop-umbriel
         inputs.self.homeModules.packages-carjin
-        inputs.self.homeModules.desktop-waybar
         inputs.self.homeModules.mcp-servers
         # inputs.self.homeModules.distrobox
         inputs.self.homeModules.doom-emacs
@@ -36,7 +35,6 @@
         inputs.self.homeModules.shell-scripts
         inputs.self.homeModules.ssh
         inputs.self.homeModules.starship
-        # inputs.self.homeModules.swaync
         inputs.self.homeModules.typst
         inputs.self.homeModules.xdg-mime
         inputs.self.homeModules.yazi

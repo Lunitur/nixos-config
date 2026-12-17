@@ -1,14 +1,7 @@
 { ... }:
 {
   flake.homeModules.starship =
-    {
-      config,
-      lib,
-      ...
-    }:
-    let
-      colors = import ../common/theme/_green.nix;
-    in
+    { lib, ... }:
     {
       programs.starship = {
         enable = true;
@@ -16,22 +9,6 @@
         enableNushellIntegration = true;
         enableBashIntegration = true;
         settings = {
-          # Use a custom palette based on the theme
-          palette = lib.mkForce "night_green";
-
-          palettes.night_green = {
-            primary = "#${colors.primary}";
-            secondary = "#${colors.secondary}";
-            text = "#${colors.text}";
-            info = "#${colors.info}";
-            warning = "#${colors.warning}";
-            error = "#${colors.error}";
-            success = "#${colors.success}";
-            yellow = "#${colors.yellow}";
-            purple = "#${colors.warning}";
-            grey = "#${colors.grey}";
-          };
-
           format = lib.concatStrings [
             "$os"
             "$username"
@@ -66,27 +43,27 @@
             symbols = {
               NixOS = " ";
             };
-            style = "info";
+            style = "cyan";
           };
 
           username = {
             show_always = true;
             style_user = "yellow bold";
-            style_root = "error bold";
+            style_root = "red bold";
             format = "[$user]($style)";
           };
 
           hostname = {
             ssh_only = true;
             ssh_symbol = "󰣀 ";
-            style = "text dimmed";
+            style = "white dimmed";
             format = "@[$hostname]($style) ";
           };
 
           directory = {
             read_only = " 󰌾";
             home_symbol = " ~";
-            style = "info bold";
+            style = "cyan bold";
             truncate_to_repo = true;
             truncation_length = 3;
             truncation_symbol = "./";
@@ -95,13 +72,13 @@
 
           git_branch = {
             symbol = "󰊢 ";
-            style = "warning bold";
+            style = "purple bold";
             format = "on [$symbol$branch]($style) ";
           };
 
           git_status = {
             format = "([$all_status$ahead_behind]($style)) ";
-            style = "info bold";
+            style = "cyan bold";
             conflicted = "=$count ";
             ahead = "⇡$count ";
             behind = "⇣$count ";
@@ -116,12 +93,12 @@
 
           git_state = {
             format = "\([$state( $progress_current/$progress_total)]($style)\) ";
-            style = "grey";
+            style = "bright-black";
           };
 
           nix_shell = {
             symbol = "❄️ ";
-            style = "info bold";
+            style = "cyan bold";
             format = "via [$symbol$state( \($name\))]($style) ";
           };
 
@@ -138,19 +115,19 @@
           };
 
           character = {
-            success_symbol = "[❯](primary bold)";
-            error_symbol = "[❯](error bold)";
-            vicmd_symbol = "[❮](secondary bold)";
+            success_symbol = "[❯](green bold)";
+            error_symbol = "[❯](red bold)";
+            vicmd_symbol = "[❮](blue bold)";
           };
 
           # Language specific improvements using the palette
           rust = {
             symbol = " ";
-            style = "error bold"; # Rust is usually reddish
+            style = "red bold"; # Rust is usually reddish
           };
           golang = {
             symbol = " ";
-            style = "info bold";
+            style = "cyan bold";
           };
           elixir = {
             symbol = " ";
@@ -162,7 +139,7 @@
           };
           nodejs = {
             symbol = "󰎙 ";
-            style = "success bold";
+            style = "orange bold";
           };
           docker_context.symbol = " ";
           kubernetes.disabled = false;
