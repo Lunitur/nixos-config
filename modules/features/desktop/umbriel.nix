@@ -79,7 +79,17 @@
 
         output = {
           DP-1 = externalDisplay;
-          DP-2 = externalDisplay;
+          DP-2 =
+            if host == "centaur" then
+              {
+                mode = "3440x1440@180";
+                position = [
+                  0
+                  (-1080)
+                ];
+              }
+            else
+              externalDisplay;
           DSI-1 = {
             mode = "1200x1920@50.002";
             position = [
