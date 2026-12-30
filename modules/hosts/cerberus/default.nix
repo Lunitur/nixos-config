@@ -71,6 +71,11 @@
           # The private key stays in ~/.ssh/victus-downloads, outside the Nix store.
           identityFile = "%h/.ssh/victus-downloads";
         };
+        hosts.vayu = {
+          host = "vayu.netbird.selfhosted";
+          identityFile = "%h/.ssh/vayu";
+        };
+
       };
 
       # The current kernel lacks legacy iptables support.

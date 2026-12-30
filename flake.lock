@@ -738,11 +738,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797486880,
-        "narHash": "sha256-SxGnyYd4lx/lFpXxVieheIQnUXBgWx7XnJXdPpoUU+8=",
+        "lastModified": 1797542145,
+        "narHash": "sha256-kj2XyEC2PUEg28EYeMPM6eUeHFJ+eEEnCHjIpWsXNB8=",
         "ref": "main",
-        "rev": "1c4b32c51003448390d902d4a5b1663009d79adb",
-        "revCount": 3,
+        "rev": "cce521c3f1a2ede4866a960f3b2cc63807cd4640",
+        "revCount": 7,
         "type": "git",
         "url": "file:///home/carjin/projects/nixos-hardware-vayu"
       },

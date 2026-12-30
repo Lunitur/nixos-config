@@ -8,13 +8,18 @@
       pkgs,
       ...
     }:
+    let
+      sshfsPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIErwFR+eHC86YIps/ArjP0PPwkGUgoZpma370XmT9aOs";
+      cerberusSshfsKey = ''restrict,from="100.116.106.22,fd27:e52a:4696:f40:b312:e96e:2543:aaa0",command="internal-sftp -d /home/carjin" ${sshfsPublicKey} cerberus-vayu'';
+    in
     {
       imports = [
         inputs.self.nixosModules.user-carjin
       ];
 
       users.users.carjin.openssh.authorizedKeys.keys = [
-        ''restrict,from="100.116.188.233,fd27:e52a:4696:f40:2d36:af49:32ac:e3b0",command="internal-sftp -d /home/carjin" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIErwFR+eHC86YIps/ArjP0PPwkGUgoZpma370XmT9aOs victus-vayu''
+        ''restrict,from="100.116.188.233,fd27:e52a:4696:f40:2d36:af49:32ac:e3b0",command="internal-sftp -d /home/carjin" ${sshfsPublicKey} victus-vayu''
+        cerberusSshfsKey
       ];
 
       nixpkgs.overlays = lib.mkAfter [ inputs.self.overlays.phosh ];
@@ -30,7 +35,7 @@
       ];
 
       users.users.root.openssh.authorizedKeys.keys =
-        config.users.users.carjin.openssh.authorizedKeys.keys;
+        lib.remove cerberusSshfsKey config.users.users.carjin.openssh.authorizedKeys.keys;
 
       networking.hostName = "vayu";
 

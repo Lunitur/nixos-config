@@ -31,8 +31,8 @@
             };
             mountPoint = lib.mkOption {
               type = lib.types.str;
-              default = "%h/${name}";
-              description = "Local mount point; defaults to ~/<hostname>.";
+              default = "%h/mnt/${name}";
+              description = "Local mount point. Defaults to ~/mnt/<hostname>.";
             };
             identityFile = lib.mkOption {
               type = lib.types.str;
@@ -61,7 +61,7 @@
           default = { };
           description = ''
             Remote hosts to mount. The attribute name is the hostname and the
-            default mount point is ~/<hostname>.
+            default mount point is ~/mnt/<hostname>.
           '';
         };
       };
@@ -90,7 +90,7 @@
                     "-o IdentityFile=${hostCfg.identityFile},IdentitiesOnly=yes,IdentityAgent=none,BatchMode=yes"
                     "-o StrictHostKeyChecking=yes,UserKnownHostsFile=%h/.ssh/known_hosts"
                     # No delay_connect: a failed SSH connection must not leave a dead
-                    # FUSE mount in $HOME, which hangs every listing of the home dir.
+                    # FUSE mount that can hang directory listings.
                     "-o reconnect,ServerAliveInterval=15,ServerAliveCountMax=3,ConnectTimeout=10,idmap=user"
                   ]
                   ++ map (opt: "-o ${opt}") hostCfg.extraOptions
