@@ -35,9 +35,6 @@
             "gnomeTheme.tabsAsHeaderbar" = false;
             "gnomeTheme.useSystemFonts" = true;
             "browser.fullscreen.autohide" = false;
-            "font.name.monospace.x-western" = "Iosevka";
-            "font.name.sans-serif.x-western" = "Iosevka";
-            "font.name.serif.x-western" = "Iosevka";
           };
           userChrome = lib.mkAfter ''
             @import "firefox-gnome-theme/userChrome.css";

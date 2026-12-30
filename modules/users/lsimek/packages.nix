@@ -3,6 +3,9 @@
   flake.homeModules.packages-lsimek =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [ thunderbird ];
+      home.packages = with pkgs; [
+        thunderbird
+        signal-desktop
+      ];
     };
 }

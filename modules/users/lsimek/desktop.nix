@@ -23,5 +23,10 @@
         inputs.self.homeModules.nushell
         inputs.self.homeModules.packages-lsimek
       ];
+
+      services.nextcloud-client = {
+        enable = true;
+        startInBackground = true;
+      };
     };
 }
