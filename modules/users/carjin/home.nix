@@ -5,6 +5,7 @@
     {
       imports = [
         inputs.self.homeModules.all
+        inputs.self.homeModules.theme-carjin
       ];
 
       home.username = "carjin";

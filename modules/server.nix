@@ -5,7 +5,7 @@
       # inputs.self.nixosModules.anarhizam-org
       # inputs.self.nixosModules.index-anarhizam-org
       # inputs.self.nixosModules.common-fonts
-      inputs.self.nixosModules.common-theme-stylix
+      inputs.self.nixosModules.common-theme-support
       inputs.self.nixosModules.irc-anarhizam-org
       inputs.self.nixosModules.matrix-server
       inputs.self.nixosModules.network-base
@@ -17,7 +17,6 @@
   flake.homeModules.server = {
     imports = [
       inputs.self.homeModules.common-dotfiles
-      inputs.self.homeModules.common-theme-stylix
       inputs.self.homeModules.git
       inputs.self.homeModules.helix
       inputs.self.homeModules.jujutsu

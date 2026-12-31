@@ -15,7 +15,6 @@
       inputs.nixos-hardware.nixosModules.common-pc-laptop-ssd
       inputs.nixos-hardware.nixosModules.common-hidpi
       inputs.home-manager.nixosModules.default
-      inputs.stylix.nixosModules.stylix
       {
         home-manager = {
           extraSpecialArgs = {

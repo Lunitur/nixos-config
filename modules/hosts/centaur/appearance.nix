@@ -1,29 +1,22 @@
 { ... }:
 {
-  flake.nixosModules.centaur =
-    { lib, pkgs, ... }:
+  flake.nixosModules.centaur.home-manager.users.lsimek =
+    { pkgs, ... }:
     let
-      fontName = "JetBrainsMono Nerd Font";
-      fontPackage = pkgs.nerd-fonts.jetbrains-mono;
+      font = {
+        name = "JetBrainsMono Nerd Font";
+        package = pkgs.nerd-fonts.jetbrains-mono;
+      };
     in
     {
-      # Override the Iosevka defaults from common-fonts/common-theme-stylix.
-      stylix.fonts = {
-        monospace.name = lib.mkForce fontName;
-        monospace.package = lib.mkForce fontPackage;
-        sansSerif.name = lib.mkForce fontName;
-        sansSerif.package = lib.mkForce fontPackage;
-        serif.name = lib.mkForce fontName;
-        serif.package = lib.mkForce fontPackage;
-      };
+      stylix = {
+        fonts = {
+          monospace = font;
+          sansSerif = font;
+          serif = font;
+        };
 
-      fonts.fontconfig.defaultFonts = {
-        monospace = lib.mkForce [ fontName ];
-        sansSerif = lib.mkForce [ fontName ];
-        serif = lib.mkForce [ fontName ];
+        opacity.terminal = 0.8;
       };
-
-      # Medium opacity for terminal windows (foot via the Stylix target).
-      stylix.opacity.terminal = 0.8;
     };
 }

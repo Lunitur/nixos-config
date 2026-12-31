@@ -28,14 +28,7 @@
         ];
         # ++ (lib.filter lib.isDerivation (builtins.attrValues pkgs.nerd-fonts));
 
-        fontconfig = {
-          enable = true;
-          defaultFonts = {
-            monospace = [ "Iosevka" ];
-            sansSerif = [ "Iosevka" ];
-            serif = [ "Iosevka" ];
-          };
-        };
+        fontconfig.enable = true;
       };
     };
 }

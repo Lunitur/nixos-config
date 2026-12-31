@@ -17,8 +17,7 @@
       inputs.vayu.nixosModules.phosh
       inputs.vayu.nixosModules.stay-awake
       inputs.self.nixosModules.common-fonts
-      inputs.stylix.nixosModules.stylix
-      inputs.self.nixosModules.common-theme-stylix
+      inputs.self.nixosModules.common-theme-support
 
     ];
 

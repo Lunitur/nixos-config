@@ -5,6 +5,7 @@
     {
       imports = [
         inputs.self.homeModules.all
+        inputs.self.homeModules.theme-lsimek
       ];
 
       home.username = "lsimek";

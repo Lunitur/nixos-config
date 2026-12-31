@@ -24,7 +24,6 @@
         inputs.nixos-hardware.nixosModules.common-hidpi
         inputs.nix-index-database.nixosModules.default
         inputs.home-manager.nixosModules.default
-        inputs.stylix.nixosModules.stylix
         {
           home-manager = {
             # also pass inputs to home-manager modules

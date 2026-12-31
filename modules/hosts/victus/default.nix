@@ -139,11 +139,6 @@
 
       environment.etc."color-profile.icm".source = ./color-profile-1.icm;
 
-      environment.variables = {
-        XCURSOR_THEME = "DMZ-Black"; # Match your theme's exact name
-        XCURSOR_SIZE = "10";
-      };
-
       environment.sessionVariables = {
         # wlroots uses colons to separate devices.
         WLR_DRM_DEVICES = "/dev/dri/victus-amd:/dev/dri/victus-nvidia";

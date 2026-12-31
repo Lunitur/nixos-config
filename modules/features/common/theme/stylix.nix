@@ -1,11 +1,22 @@
-{ ... }:
+{ inputs, ... }:
 {
   flake.homeModules.common-theme-stylix =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       colors = config.lib.stylix.colors;
+      iosevka = {
+        name = lib.mkDefault "Iosevka";
+        package = lib.mkDefault pkgs.iosevka-bin;
+      };
     in
     {
+      imports = [ inputs.stylix.homeModules.stylix ];
+
       options.theme.colors = lib.mkOption {
         description = "Semantic aliases for the active Stylix palette (hex without #).";
         type = lib.types.attrsOf lib.types.str;
@@ -29,72 +40,52 @@
         };
       };
 
-      config.stylix.targets = {
-        firefox.profileNames = [
-          "default"
-          "clean"
-        ];
-        # rofi is not used; disabling it avoids warnings from its renamed options.
-        rofi.enable = false;
-        # Noctalia exports its own theme; Stylix otherwise replaces it.
-        noctalia.enable = false;
+      config.stylix = {
+        # Home Manager uses the host package set.
+        overlays.enable = false;
+
+        cursor = {
+          name = lib.mkDefault "DMZ-Black";
+          size = lib.mkDefault 10;
+          package = lib.mkDefault pkgs.vanilla-dmz;
+        };
+
+        fonts = {
+          monospace = iosevka;
+          sansSerif = iosevka;
+          serif = iosevka;
+
+          sizes = {
+            terminal = lib.mkDefault 13;
+            applications = lib.mkDefault 11;
+          };
+        };
+
+        icons = {
+          enable = lib.mkDefault true;
+          package = lib.mkDefault pkgs.papirus-icon-theme;
+          dark = lib.mkDefault "Papirus-Dark";
+          light = lib.mkDefault "Papirus-Light";
+        };
+
+        targets = {
+          firefox.profileNames = [
+            "default"
+            "clean"
+          ];
+          # rofi is not used; disabling it avoids warnings from its renamed options.
+          rofi.enable = false;
+          # Noctalia exports its own theme; Stylix otherwise replaces it.
+          noctalia.enable = false;
+        };
       };
     };
 
-  flake.nixosModules.common-theme-stylix =
-    {
-      pkgs,
-      ...
-    }:
+  flake.nixosModules.common-theme-support =
+    { pkgs, ... }:
     {
       programs.dconf.enable = true;
       gtk.iconCache.enable = true;
       programs.gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
-      stylix = {
-        enable = true;
-        polarity = "dark";
-        base16Scheme = import ./palettes/_green.nix;
-
-        cursor = {
-          name = "DMZ-Black";
-          size = 10;
-          package = pkgs.vanilla-dmz;
-        };
-
-        fonts = {
-          emoji = {
-            name = "Noto Color Emoji";
-            package = pkgs.noto-fonts-color-emoji;
-          };
-          monospace = {
-            name = "Iosevka";
-            package = pkgs.iosevka-bin;
-          };
-          sansSerif = {
-            name = "Iosevka";
-            package = pkgs.iosevka-bin;
-          };
-          serif = {
-            name = "Iosevka";
-            package = pkgs.iosevka-bin;
-          };
-
-          sizes = {
-            terminal = 13;
-            applications = 11;
-          };
-        };
-
-        image = ./wallpapers/desktop7.png;
-
-        targets.nixos-icons.enable = true;
-
-        icons = {
-          enable = true;
-          package = pkgs.papirus-icon-theme;
-          dark = "Papirus-Dark";
-          light = "Papirus-Light";
-        };
-      };
     };
 }

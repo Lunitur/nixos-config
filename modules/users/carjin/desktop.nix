@@ -5,8 +5,6 @@
     {
       imports = [
         inputs.self.homeModules.common-dotfiles
-        inputs.self.homeModules.common-fonts
-        inputs.self.homeModules.common-theme-stylix
         inputs.self.homeModules.desktop-umbriel
         inputs.self.homeModules.packages-carjin
         inputs.self.homeModules.mcp-servers

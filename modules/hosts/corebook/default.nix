@@ -37,11 +37,6 @@
         '';
       };
 
-      environment.variables = {
-        XCURSOR_THEME = "DMZ-Black"; # Match your theme's exact name
-        XCURSOR_SIZE = "10";
-      };
-
       services.printing.enable = true;
       services.printing.drivers = with pkgs; [
         mfcl3730cdnlpr

@@ -4,8 +4,6 @@
     { ... }:
     {
       imports = [
-        inputs.self.homeModules.common-fonts
-        inputs.self.homeModules.common-theme-stylix
         inputs.self.homeModules.desktop-umbriel
         inputs.self.homeModules.foot
         inputs.self.homeModules.fuzzel

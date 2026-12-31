@@ -24,9 +24,6 @@
 
       nixpkgs.overlays = lib.mkAfter [ inputs.self.overlays.phosh ];
 
-      # Keep cached GNOME/Phosh packages instead of rebuilding them for theme changes.
-      stylix.overlays.enable = false;
-
       programs.dconf.profiles.user.databases = [
         {
           settings."mobi/phosh/shell".shell-layout = "device";
