@@ -19,6 +19,8 @@
         inputs.self.homeModules.ls-colors
         inputs.self.homeModules.mpv
         inputs.self.homeModules.nushell
+        inputs.self.homeModules.yazi
+        inputs.self.homeModules.starship
         inputs.self.homeModules.packages-lsimek
       ];
 
