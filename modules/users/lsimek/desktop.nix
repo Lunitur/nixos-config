@@ -21,7 +21,9 @@
         inputs.self.homeModules.nushell
         inputs.self.homeModules.yazi
         inputs.self.homeModules.starship
+        inputs.self.homeModules.doom-emacs
         inputs.self.homeModules.packages-lsimek
+        inputs.self.homeModules.zathura
       ];
 
       services.nextcloud-client = {

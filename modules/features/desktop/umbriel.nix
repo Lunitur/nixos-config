@@ -186,6 +186,11 @@
             + lib.escapeShellArg "cd ~/Nextcloud; ls skripte/**/* | append (ls books/**/*) | append (ls ostalo) | append (ls cheatsheets) | where type == file | $in.name | str join (char nl) | fuzzel -d | if ($in | is-not-empty) {zathura $in}"
           );
 
+          "Mod+X" = spawn (
+            "nu -c "
+            + lib.escapeShellArg "cd ~/Nextcloud; ls skripte/**/* | append (ls books/**/*) | append (ls ostalo/**/*) | append (ls cheatsheets/**/*) | where type == file | $in.name | str join \"\\n\" | fuzzel -d | if ($in | is-not-empty) {firefox $in}"
+          );
+
           "Mod+Tab" = bindOnce "overview-toggle";
           "Ctrl+Alt+Delete" = bindOnce "session-quit";
           "Mod+S" = screenshot "region";
