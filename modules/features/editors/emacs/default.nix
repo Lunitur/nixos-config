@@ -35,6 +35,7 @@
         msmtp
         gopass
         sqls
+        elan # Lean 4 toolchain manager (provides lean/lake proxies)
       ];
     };
 }
