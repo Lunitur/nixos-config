@@ -216,6 +216,11 @@
           "Mod+H" = "window-focus-left";
           "Mod+L" = "window-focus-right";
 
+          "Mod+Up" = "window-focus-up";
+          "Mod+Down" = "window-focus-down";
+          "Mod+Left" = "window-focus-left";
+          "Mod+Right" = "window-focus-right";
+
           "Mod+W" = bindOnce "column-toggle-tabbed";
           "Mod+Alt+H" = "column-focus-tab-previous";
           "Mod+Alt+L" = "column-focus-tab-next";
